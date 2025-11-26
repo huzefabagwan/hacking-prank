@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Govt. Data Access Portal - Official Utility</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg-color: #1a1a1a;
+    --card-color: #2b2b2b;
+    --text-color: #00ff41; /* Neo Green */
+    --accent-color: #008f11;
+    --error-color: #ff0000;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto Mono', monospace;
+    background-color: var(--bg-color);
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- MAIN FORM CARD --- */
+.container {
+    width: 400px;
+    padding: 30px;
+    background: var(--card-color);
+    border-radius: 10px;
+    box-shadow: 0 0 40px rgba(0, 255, 65, 0.15);
+    border: 1px solid var(--accent-color);
+    text-align: center;
+}
+
+h2 {
+    color: var(--text-color);
+    text-shadow: 0 0 5px var(--text-color);
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-top: 15px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid var(--accent-color);
+    border-radius: 5px;
+    background: #000;
+    color: var(--text-color);
+    font-size: 16px;
+    box-shadow: inset 0 0 5px rgba(0, 255, 65, 0.5);
+}
+input:focus {
+    outline: none;
+    border-color: white;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    border: none;
+    border-radius: 5px;
+    background: var(--accent-color);
+    color: black;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+button:hover {
+    background: #00ff41;
+    box-shadow: 0 0 15px #00ff41;
+}
+
+/* --- HACKING SCREEN (PRANK) --- */
+#hackerScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    color: var(--text-color);
+    display: none; /* Initial hide */
+    flex-direction: column;
+    padding: 20px;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+#log {
+    white-space: pre-wrap;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.5;
+    height: 100%;
+}
+
+.blink {
+    animation: blink-caret 1s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-right-color: transparent }
+    50% { border-right-color: var(--text-color); }
+}
+
+/* --- FINAL ERROR/BREACH SCREEN --- */
+#breachScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--error-color);
+    color: white;
+    display: none; /* Initial hide */
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 1001;
+    animation: pulse 1s infinite;
+}
+
+#breachScreen h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px black;
+}
+
+#breachScreen p {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+    50% { box-shadow: 0 0 40px rgba(255, 0, 0, 1); }
+    100% { box-shadow: 0 0 20px rgba(255, 0, 0, 0.5); }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔑 Govt. Data Access Portal</h2>
+    <p style="color:#00ff41; font-size:12px; margin-top:-10px;">For Official Use Only. Data will be logged.</p>
+
+    <label for="docType">Document Type</label>
+    <select id="docType">
+        <option value="id">Aadhar Data Extractor</option>
+        <option value="financial">Financial Report</option>
+        <option value="exam">University Exam Paper</option>
+    </select>
+    
+    <label for="idNumber">Aadhar/ID Number (12-digit)</label>
+    <input type="text" id="idNumber" placeholder="Enter 12-digit ID...">
+    
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="Name as per official records...">
+
+    <button onclick="startPrank()">Generate Secure Report</button>
+</div>
+
+<div id="hackerScreen">
+    <div id="log"></div>
+    <span class="blink">_</span>
+</div>
+
+<div id="breachScreen">
+    <h1>🔴 SYSTEM FAILURE - SECURITY BREACH</h1>
+    <p>ATTENTION: Unauthorized Data Extraction Detected!</p>
+    <p>Your IP Address (192.168.1.10) has been logged.</p>
+    <p style="color:yellow;">**IMMEDIATE ACTION REQUIRED: DO NOT CLOSE THIS WINDOW.**</p>
+</div>
+
+<script>
+const logElement = document.getElementById('log');
+const hackerScreen = document.getElementById('hackerScreen');
+const breachScreen = document.getElementById('breachScreen');
+let typingInterval;
+
+// Hacking Log Content is generated dynamically based on input
+function getLogContent(idNum) {
+    return [
+        "C:\\> Initializing secure connection to **NATIONAL-DB-SERVER**...",
+        `C:\\> Attempting secure login for ID: **${idNum}**...`,
+        "C:\\> Connection Status: **ESTABLISHED (Level 2)**",
+        "C:\\> Bypassing biometric firewall layer 1...",
+        "C:\\> Bypassing biometric firewall layer 2...",
+        "C:\\> **ACCESS GRANTED TO CRITICAL SECTION**",
+        "C:\\> Querying personal records... (23% complete)",
+        "C:\\> Querying personal records... (78% complete)",
+        "C:\\> Extracting requested document type (Aadhar/Exam Paper)...",
+        "C:\\> WARNING: Intrusion detection system engaged!",
+        "C:\\> Initiating counter-measures: Disabling network protocols...",
+        "C:\\> **CRITICAL FAILURE**: System detected a non-local unauthorized access.",
+        "C:\\> Tracing Origin IP and Location...",
+        "C:\\> **CONNECTION TERMINATED BY REMOTE SERVER.**"
+    ];
+}
+
+function startPrank() {
+    const idNumber = document.getElementById('idNumber').value;
+    const name = document.getElementById('name').value;
+
+    // Validation (Aadhar/ID number should be 12 digits for realism)
+    if(idNumber.length !== 12 || name.length < 3) {
+        alert("🚨 Please enter a 12-digit ID Number and Full Name for verification.");
+        return;
+    }
+
+    // Hide form and show hacking screen
+    document.querySelector('.container').style.display = 'none';
+    hackerScreen.style.display = 'flex';
+
+    // Set up the log content
+    const logContent = getLogContent(idNumber);
+    let logIndex = 0;
+    logElement.textContent = '';
+    
+    // Set interval for a smoother, slower typing effect (approx 8.5 seconds total)
+    typingInterval = setInterval(typeLogLine, 600); 
+
+    function typeLogLine() {
+        if (logIndex < logContent.length) {
+            // Append the new line
+            logElement.textContent += logContent[logIndex].replace(/\*\*(.*?)\*\*/g, (match, p1) => p1) + '\n';
+            logElement.scrollTop = logElement.scrollHeight; // Auto-scroll
+            logIndex++;
+        } else {
+            // Stop typing and trigger the final error screen
+            clearInterval(typingInterval);
+            setTimeout(showBreachScreen, 1500); // Wait 1.5 seconds for the explosion
+        }
+    }
+}
+
+function showBreachScreen() {
+    hackerScreen.style.display = 'none';
+    breachScreen.style.display = 'flex';
+    // You can add a loud sound effect here for maximum shock!
+    // Example: new Audio('path/to/alarm_sound.mp3').play();
+}
+</script>
+
+</body>
+</html>
